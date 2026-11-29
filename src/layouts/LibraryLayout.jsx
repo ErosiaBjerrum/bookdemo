@@ -3,7 +3,7 @@ import { getDueDate, request } from '../api'
 import { useNavigate, Outlet } from 'react-router'
 import Header from '../components/Header'
 import TopMenu from '../components/TopMenu'
-import '../styles/App.css'
+import styles from './LibraryLayout.module.css'
 import { useAuth } from '../auth/useAuth'
 
 // const CURRENT_MEMBER_ID = '1'
@@ -126,16 +126,16 @@ export default function LibraryLayout() {
     : []
 
   return (
-    <main>
+    <main className={styles.main}>
       <Header member={member} />
       <TopMenu />
 
       {error && (
-        <p className='notice error' role='alert'>
+        <p className={styles.notice} role='alert'>
           {error}
         </p>
       )}
-      <p className='status' role='status'>
+      <p className={styles.status} role='status'>
         {message}
       </p>
 
@@ -155,7 +155,7 @@ export default function LibraryLayout() {
         />
       )}
 
-      <footer>Undervisningsdemo · Ét eksemplar pr. bog</footer>
+      <footer className={styles.footer}>Undervisningsdemo · Ét eksemplar pr. bog</footer>
     </main>
   )
 }

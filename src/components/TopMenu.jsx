@@ -1,3 +1,7 @@
+import styles from './TopMenu.module.css'
+
+const linkClass = ({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`
+
 import { NavLink } from 'react-router'
 
 import { useAuth } from '../auth/useAuth'
@@ -5,15 +9,15 @@ import { useAuth } from '../auth/useAuth'
 function TopMenu() {
   const { member, isAdmin } = useAuth()
   return (
-    <nav aria-label='Hovedmenu'>
-      <NavLink to='/' end>
+    <nav className={styles.nav} aria-label='Hovedmenu'>
+      <NavLink className={linkClass} to='/' end>
         Forside
       </NavLink>
-      <NavLink to='/books' end>
+      <NavLink className={linkClass} to='/books' end>
         Bøger
       </NavLink>
-      {member && <NavLink to='/loans'>Mine lån</NavLink>}
-      {isAdmin && <NavLink to='/books/new'>Tilføj bog</NavLink>}
+      {member && <NavLink className={linkClass} to='/loans'>Mine lån</NavLink>}
+      {isAdmin && <NavLink className={linkClass} to='/books/new'>Tilføj bog</NavLink>}
     </nav>
   )
 }

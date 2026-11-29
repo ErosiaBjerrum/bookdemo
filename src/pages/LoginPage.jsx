@@ -1,3 +1,5 @@
+import styles from './LoginPage.module.css'
+import ui from '../styles/UI.module.css'
 import { useState } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/useAuth'
@@ -30,12 +32,13 @@ export default function LoginPage() {
   }
 
   return (
-    <section className='panel login-panel'>
+    <section className={`${ui.panel} ${styles.panel}`}>
       <h2>Log ind</h2>
       <p>Log ind som medlem for at låne bøger og se dine lån.</p>
-      <form onSubmit={submit}>
-        <label htmlFor='username'>Brugernavn</label>
+      <form className={ui.form} onSubmit={submit}>
+        <label className={ui.label} htmlFor='username'>Brugernavn</label>
         <input
+          className={ui.input}
           id='username'
           autoComplete='username'
           value={username}
@@ -43,8 +46,9 @@ export default function LoginPage() {
           required
           disabled={busy}
         />
-        <label htmlFor='password'>Kodeord</label>
+        <label className={ui.label} htmlFor='password'>Kodeord</label>
         <input
+          className={ui.input}
           id='password'
           type='password'
           autoComplete='current-password'
@@ -54,11 +58,11 @@ export default function LoginPage() {
           disabled={busy}
         />
         {error && (
-          <p className='error' role='alert'>
+          <p className={ui.error} role='alert'>
             {error}
           </p>
         )}
-        <button disabled={busy}>{busy ? 'Logger ind…' : 'Log ind'}</button>
+        <button className={ui.button} disabled={busy}>{busy ? 'Logger ind…' : 'Log ind'}</button>
       </form>
     </section>
   )
