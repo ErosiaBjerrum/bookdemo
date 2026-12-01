@@ -2,7 +2,7 @@ name: Deploy Frontend to DigitalOcean
 
 on:
   push:
-    branches: [main]
+    branches: [deploy]
   workflow_dispatch:
 
 permissions:
