@@ -45,7 +45,7 @@ npm run preview
 
 Preview uses the production API. To test it locally, also allow the preview origin (normally `http://localhost:4173`) in backend CORS.
 
-Commit the configuration and workflow, then merge or push to `main`. The current preparation branch is `styling-tutorial`; it does not deploy. The workflow also supports manual execution with `main` selected. It never deploys pull requests or other branches.
+Commit the configuration and workflow, then merge or push to `deploy`. The workflow also supports manual execution with `deploy` selected. It never deploys pull requests or other branches.
 
 The workflow writes only to `/home/jetty/deployment/site/bookdemo/`. Its rsync `--delete` option removes obsolete files in that app directory. SSH host checking follows the classroom guide; for production hardening, install a verified server host key in the runner's `known_hosts` and use strict checking.
 
