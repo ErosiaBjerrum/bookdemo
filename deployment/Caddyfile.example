@@ -1,0 +1,6 @@
+# Replace this placeholder with the actual frontend domain.
+bookdemo.example.com {
+    root * /srv/bookdemo
+    try_files {path} /index.html
+    file_server
+}

@@ -25,7 +25,7 @@ export default function LibraryLayout() {
         setLoans(loans)
       } catch (error) {
         setError(
-          `${error.message} Kontrollér at Javalin API’et kører på port 7070, og genindlæs siden.`,
+          `${error.message} Kontrollér forbindelsen til API’et, og genindlæs siden.`,
         )
       } finally {
         setLoading(false)
