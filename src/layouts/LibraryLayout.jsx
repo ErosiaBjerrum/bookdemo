@@ -3,7 +3,7 @@ import { getDueDate, request } from '../api'
 import { Outlet, useNavigate } from 'react-router'
 import Header from '../components/Header'
 import TopMenu from '../components/TopMenu'
-import '../styles/App.css'
+import styles from './LibraryLayout.module.css'
 
 import { useAuth } from '../auth/useAuth'
 
@@ -20,10 +20,7 @@ export default function LibraryLayout() {
   useEffect(() => {
     async function load() {
       try {
-        const [books, loans] = await Promise.all([
-          request('/books'),
-          request('/loans'),
-        ])
+        const [books, loans] = await Promise.all([request('/books'), request('/loans')])
         setBooks(books)
         setLoans(loans)
       } catch (error) {
@@ -113,24 +110,32 @@ export default function LibraryLayout() {
     })
   }
 
-  const myLoans = member ? loans.filter((loan) => String(loan.memberId) === String(member.id) && !loan.returned) : []
+  const myLoans = member
+    ? loans.filter((loan) => String(loan.memberId) === String(member.id) && !loan.returned)
+    : []
 
   return (
-    <main>
+    <main className={styles.main}>
       <Header />
       <TopMenu />
 
-      {authError && <p className='notice error' role='alert'>{authError}</p>}
-      {error && (
+      {authError && (
         <p className='notice error' role='alert'>
+          {authError}
+        </p>
+      )}
+      {error && (
+        <p className={styles.notice} role='alert'>
           {error}
         </p>
       )}
-      <p className='status' role='status'>
+      <p className={styles.status} role='status'>
         {message}
       </p>
 
-      {checking ? <p role='status'>Kontrollerer login…</p> : loading ? (
+      {checking ? (
+        <p role='status'>Kontrollerer login…</p>
+      ) : loading ? (
         <p>Henter biblioteket…</p>
       ) : (
         <Outlet
@@ -146,7 +151,9 @@ export default function LibraryLayout() {
         />
       )}
 
-      <footer>Undervisningsdemo · Ét eksemplar pr. bog · Login med Javalin API</footer>
+      <footer className={styles.footer}>
+        Undervisningsdemo · Ét eksemplar pr. bog · Login med Javalin API
+      </footer>
     </main>
   )
 }

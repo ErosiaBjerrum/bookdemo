@@ -1,3 +1,4 @@
+import ui from '../styles/UI.module.css'
 import { Link, useOutletContext, useParams } from 'react-router'
 
 export default function BookDetailsPage() {
@@ -7,7 +8,7 @@ export default function BookDetailsPage() {
 
   if (!book) {
     return (
-      <section className='panel'>
+      <section className={ui.panel}>
         <h2>Bogen findes ikke</h2>
         <Link to='/books'>Til kataloget</Link>
       </section>
@@ -17,11 +18,11 @@ export default function BookDetailsPage() {
   const available = !loans.some((loan) => loan.bookId === book.id && !loan.returned)
 
   return (
-    <section className='panel'>
+    <section className={ui.panel}>
       <h2>{book.title}</h2>
       <p>{book.author}</p>
       <p>{available ? 'Ledig' : 'Udlånt'}</p>
-      <button disabled={busy || !available} onClick={() => borrowBook(book)}>
+      <button className={ui.button} disabled={busy || !available} onClick={() => borrowBook(book)}>
         Lån bog
       </button>
       <p>
