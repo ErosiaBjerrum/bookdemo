@@ -15,6 +15,8 @@ function Header() {
       <div className={styles.actions}>
         <div className={styles.actions}>
           <ThemeSwitcher />
+        </div>
+        <div className={styles.actions}>
           {!checking &&
             (member ? (
               <div className={styles.account}>
