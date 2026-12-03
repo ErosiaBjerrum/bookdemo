@@ -1,4 +1,4 @@
-# Det lille bibliotek på 3. semester
+# Det lille bibliotek på 3. semester bornholm
 
 Kørende løsningsforslag til `library-demo.md`: en lille React-app med katalog, søgning, oprettelse af bøger, udlån, egne lån og registrering af aflevering. Data gemmes i JSON Server.
 
